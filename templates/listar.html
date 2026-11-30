@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Projetos Cadastrados | Aurélio Creator{% endblock %}
+
+{% block content %}
+<section class="container py-5" style="min-height: 75vh;">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <div>
+            <p class="text-uppercase small mb-2" style="letter-spacing: 3px;">
+                Portfólio • Banco de Dados
+            </p>
+            <h1 class="fw-semibold">Projetos cadastrados</h1>
+            <p>Projetos registrados no MySQL da AWS.</p>
+        </div>
+
+        <a href="{{ url_for('cadastro') }}" class="btn btn-dark px-4 py-2">
+            Novo projeto
+        </a>
+    </div>
+
+    {% if projetos %}
+        <div class="row g-4">
+            {% for projeto in projetos %}
+            <div class="col-md-6 col-lg-4">
+                <article class="border rounded-4 p-4 h-100">
+                    <p class="small text-uppercase"
+                       style="letter-spacing: 2px;">
+                        {{ projeto.categoria }}
+                    </p>
+
+                    <h2 class="h5 fw-semibold mb-3">
+                        {{ projeto.nome }}
+                    </h2>
+
+                    <p style="white-space: pre-wrap;">{{ projeto.descricao }}</p>
+
+                    <p class="small mt-4 mb-0">
+                        Projeto #{{ projeto.id }}
+                    </p>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center border rounded-4 p-5">
+            <h2 class="h5">Nenhum projeto cadastrado ainda.</h2>
+            <p>Cadastre seu primeiro projeto para começar.</p>
+            <a href="{{ url_for('cadastro') }}" class="btn btn-dark">
+                Cadastrar projeto
+            </a>
+        </div>
+    {% endif %}
+
+</section>
+{% endblock %}

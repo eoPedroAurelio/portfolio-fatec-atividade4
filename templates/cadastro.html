@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastrar Projeto | Aurélio Creator{% endblock %}
+
+{% block content %}
+<section class="container py-5" style="max-width: 760px; min-height: 75vh;">
+
+    <div class="mb-5">
+        <p class="text-uppercase small mb-2" style="letter-spacing: 3px;">
+            Portfólio • Banco de Dados
+        </p>
+        <h1 class="fw-semibold">Cadastrar projeto</h1>
+        <p>Adicione um novo projeto ao banco de dados do portfólio.</p>
+    </div>
+
+    <form action="{{ url_for('cadastro') }}" method="POST"
+          class="border rounded-4 p-4 p-md-5">
+
+        <div class="mb-4">
+            <label for="nome" class="form-label">Nome do projeto</label>
+            <input type="text" id="nome" name="nome"
+                   class="form-control" maxlength="150"
+                   placeholder="Ex.: Portfólio Aurélio Creator" required>
+        </div>
+
+        <div class="mb-4">
+            <label for="categoria" class="form-label">Categoria</label>
+            <input type="text" id="categoria" name="categoria"
+                   class="form-control" maxlength="100"
+                   placeholder="Ex.: Desenvolvimento Web" required>
+        </div>
+
+        <div class="mb-4">
+            <label for="descricao" class="form-label">Descrição</label>
+            <textarea id="descricao" name="descricao"
+                      class="form-control" rows="5"
+                      placeholder="Descreva seu projeto..."
+                      required></textarea>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3">
+            <button type="submit" class="btn btn-dark px-4 py-2">
+                Cadastrar projeto
+            </button>
+
+            <a href="{{ url_for('listar') }}"
+               class="btn btn-outline-secondary px-4 py-2">
+                Ver projetos
+            </a>
+        </div>
+    </form>
+</section>
+{% endblock %}
